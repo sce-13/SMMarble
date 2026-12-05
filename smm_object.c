@@ -12,6 +12,10 @@ typedef struct {
 
 void* smmObj_genNodeGradeObj(const char* name, int type, int credit, int energy, int grade)
 {
+    if (name == NULL || strlen(name) >= MAX_CHARNAME ||
+        grade < 0 || grade >= SMM_GRADE_COUNT)
+        return NULL;
+
     smmObj_nodeGrade_t* obj = malloc(sizeof *obj);
     if (obj != NULL) {
         strcpy(obj->name, name);

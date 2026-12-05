@@ -74,8 +74,11 @@ static int loadConfig(const char* path, int list, int* laboratory)
         if (line_number == 1 && strncmp(row, "\xEF\xBB\xBF", 3) == 0)
             row += 3;
         char* name = strtok(row, separators);
-        if (name == NULL)
+        if (name == NULL) {
+            if (list == LISTNO_NODE)
+                break;
             continue;
+        }
 
         int type = 0;
         int credit = 0;
